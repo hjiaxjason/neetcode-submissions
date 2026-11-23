@@ -1,0 +1,31 @@
+# Definition for a binary tree node.
+# class TreeNode:
+#     def __init__(self, val=0, left=None, right=None):
+#         self.val = val
+#         self.left = left
+#         self.right = right
+
+class Solution:
+    def goodNodes(self, root: TreeNode) -> int:
+        res = 0
+
+        def dfs(root: TreeNode, largest: int):
+            nonlocal res 
+
+            if not root:
+                return
+
+            if not largest:
+                largest = root
+            
+            if root.val >= largest:
+                res += 1
+                largest = root.val
+            
+            dfs(root.left, largest)
+            dfs(root.right, largest)
+        
+        dfs(root, root.val)
+        return res
+
+
